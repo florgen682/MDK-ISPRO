@@ -17,6 +17,10 @@ def divide(a, b):
     return a / b
 
 
+def power(a, b):
+    return a ** b
+
+
 def calculate(a, op, b):
     if op == "+":
         return add(a, b)
@@ -26,6 +30,8 @@ def calculate(a, op, b):
         return multiply(a, b)
     elif op == "/":
         return divide(a, b)
+    elif op == "**":
+        return power(a, b)
     else:
         raise ValueError("неизвестная операция " + repr(op))
 
@@ -36,7 +42,7 @@ def main():
         first = input("Первое число: ")
         if first == "q":
             break
-        op = input("Операция (+, -, *, /): ")
+        op = input("Операция (+, -, *, /, **): ")
         second = input("Второе число: ")
         try:
             a = float(first)
