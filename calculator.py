@@ -19,6 +19,10 @@ def divide(a, b):
     return a / b
 
 
+def modulo(a, b):
+    return a % b
+
+
 def power(a, b):
     return a ** b
 
@@ -38,6 +42,8 @@ def calculate(a, op, b=None):
         return multiply(a, b)
     elif op == "/":
         return divide(a, b)
+    elif op == "%":
+        return modulo(a, b)
     elif op == "**":
         return power(a, b)
     elif op == "sqrt":
@@ -52,7 +58,7 @@ def main():
         first = input("Первое число: ")
         if first == "q":
             break
-        op = input("Операция (+, -, *, /, **, sqrt): ")
+        op = input("Операция (+, -, *, /, %, **, sqrt): ")
         if op == "sqrt":
             second = "0"
         else:
