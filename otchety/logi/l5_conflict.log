@@ -1,0 +1,36 @@
+$ git merge fix-typo
+Auto-merging lab01/hello.c
+CONFLICT (content): Merge conflict in lab01/hello.c
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU lab01/hello.c
+$ cat lab01/hello.c
+#include <stdio.h>
+
+int main() {
+    printf("Privet, mir!\n");
+<<<<<<< HEAD
+    printf("Dobro pozhalovat na kurs ISRPO (MDK 02.02)\n");
+=======
+    printf("Dobro pozhalovat na kurs ISRPO!\n");
+>>>>>>> fix-typo
+    return 0;
+}
+$ cat lab01/hello.c   # после ручного разрешения
+#include <stdio.h>
+
+int main() {
+    printf("Privet, mir!\n");
+    printf("Dobro pozhalovat na kurs ISRPO (MDK 02.02)!\n");
+    return 0;
+}
+$ git add lab01/hello.c
+$ git commit -m "Разрешён конфликт слияния fix-typo в main"
+$ git log --oneline --graph -5
+*   0ef152a Разрешён конфликт слияния fix-typo в main
+|\  
+| * fdaca8e Исправлен текст приветствия: добавлен восклицательный знак
+* | 9f49eeb Уточнён текст приветствия: добавлено название МДК
+|/  
+* 8498721 Добавлена обработка неизвестной операции
+* ba3bb0c Добавлена обработка неверного ввода

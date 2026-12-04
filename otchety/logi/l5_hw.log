@@ -1,0 +1,4 @@
+$ git merge --no-ff add-power
+Merge made by the 'ort' strategy.
+ calculator.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)

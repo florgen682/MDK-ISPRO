@@ -1,0 +1,30 @@
+$ python -m flake8 .
+exit=0
+$ python -m coverage run -m unittest discover -v
+test_each_operation (test_calculator.CalculateDispatchTests.test_each_operation) ... ok
+test_sqrt_ignores_second_argument (test_calculator.CalculateDispatchTests.test_sqrt_ignores_second_argument) ... ok
+test_add (test_calculator.CalculatorTests.test_add) ... ok
+test_divide (test_calculator.CalculatorTests.test_divide) ... ok
+test_divide_by_zero_raises (test_calculator.CalculatorTests.test_divide_by_zero_raises) ... ok
+test_modulo (test_calculator.CalculatorTests.test_modulo) ... ok
+test_multiply (test_calculator.CalculatorTests.test_multiply) ... ok
+test_power (test_calculator.CalculatorTests.test_power) ... ok
+test_square_root (test_calculator.CalculatorTests.test_square_root) ... ok
+test_square_root_of_negative_raises (test_calculator.CalculatorTests.test_square_root_of_negative_raises) ... ok
+test_subtract (test_calculator.CalculatorTests.test_subtract) ... ok
+test_unknown_operation_raises (test_calculator.CalculatorTests.test_unknown_operation_raises) ... ok
+test_keeps_only_last_records (test_calculator.HistoryTests.test_keeps_only_last_records) ... ok
+test_simple_calculation_and_history (test_calculator.MainSessionTests.test_simple_calculation_and_history) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK
+$ python -m coverage report -m --fail-under=70
+Name                 Stmts   Miss  Cover   Missing
+--------------------------------------------------
+calculator.py           75     13    83%   73, 79, 85-87, 90-95, 98, 104
+test_calculator.py      55      1    98%   92
+--------------------------------------------------
+TOTAL                  130     14    89%
+exit=0
