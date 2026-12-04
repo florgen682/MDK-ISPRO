@@ -61,6 +61,30 @@ def add_to_history(history, record):
         del history[0]
 
 
+def process(first, op, second):
+    """Вычисляет одну строку ввода без обращения к консоли.
+
+    Возвращает пару (сообщение для пользователя, запись истории).
+    Если вычисление не удалось, запись истории равна None.
+    """
+    try:
+        a = float(first)
+        b = float(second)
+    except ValueError:
+        return "Ошибка: нужно ввести число", None
+    try:
+        result = calculate(a, op, b)
+    except ZeroDivisionError:
+        return "Ошибка: деление на ноль недопустимо", None
+    except ValueError as error:
+        return f"Ошибка: {error}", None
+    if op == "sqrt":
+        record = f"sqrt({a}) = {result}"
+    else:
+        record = f"{a} {op} {b} = {result}"
+    return f"Результат: {result}", record
+
+
 def main():
     history = []
     print("Калькулятор. Для выхода введите q, для истории - h.")
@@ -79,25 +103,10 @@ def main():
             second = "0"
         else:
             second = input("Второе число: ")
-        try:
-            a = float(first)
-            b = float(second)
-        except ValueError:
-            print("Ошибка: нужно ввести число")
-            continue
-        try:
-            result = calculate(a, op, b)
-        except ZeroDivisionError:
-            print("Ошибка: деление на ноль недопустимо")
-            continue
-        except ValueError as error:
-            print("Ошибка:", error)
-            continue
-        print("Результат:", result)
-        if op == "sqrt":
-            add_to_history(history, f"sqrt({a}) = {result}")
-        else:
-            add_to_history(history, f"{a} {op} {b} = {result}")
+        message, record = process(first, op, second)
+        print(message)
+        if record is not None:
+            add_to_history(history, record)
 
 
 if __name__ == "__main__":

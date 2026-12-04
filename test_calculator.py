@@ -106,6 +106,24 @@ class MainSessionTests(unittest.TestCase):
         output = run_session("1", "?", "2", "q")
         self.assertIn("Ошибка: неизвестная операция '?'", output)
 
+    def test_modulo_and_power_output(self):
+        output = run_session("7", "%", "3", "2", "**", "3", "q")
+        self.assertIn("Результат: 1.0", output)
+        self.assertIn("Результат: 8.0", output)
+
+    def test_errors_are_not_added_to_history(self):
+        output = run_session("5", "/", "0", "abc", "+", "1", "h", "q")
+        self.assertIn("История пуста", output)
+
+    def test_session_history_keeps_last_five(self):
+        answers = []
+        for i in range(1, 8):
+            answers += [str(i), "+", "0"]
+        output = run_session(*answers, "h", "q")
+        records = [line for line in output if " + 0.0 = " in line]
+        self.assertEqual(records[0], "3.0 + 0.0 = 3.0")
+        self.assertEqual(len(records), HISTORY_SIZE)
+
     def test_sqrt_does_not_ask_second_number(self):
         output = run_session("16", "sqrt", "h", "q")
         self.assertIn("Результат: 4.0", output)
