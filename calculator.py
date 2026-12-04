@@ -37,7 +37,13 @@ def main():
         op = input("Операция (+, -, *, /): ")
         second = input("Второе число: ")
         try:
-            result = calculate(float(first), op, float(second))
+            a = float(first)
+            b = float(second)
+        except ValueError:
+            print("Ошибка: нужно ввести число")
+            continue
+        try:
+            result = calculate(a, op, b)
         except ZeroDivisionError:
             print("Ошибка: деление на ноль недопустимо")
             continue
