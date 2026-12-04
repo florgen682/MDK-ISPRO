@@ -1,6 +1,65 @@
 ![Python CI](https://github.com/florgen682/MDK/actions/workflows/python-ci.yml/badge.svg)
 
-# Учебный калькулятор — МДК 02.02
+# ИСПРО МДК 02.02 — Инструментальные средства разработки ПО
 
-Консольный калькулятор, который развивался на занятиях МДК 02.02
-«Инструментальные средства разработки программного обеспечения».
+Выполненные практические работы по МДК 02.02, занятия 1–11. Главный проект —
+консольный калькулятор, который развивался от занятия к занятию: обработка ошибок,
+Git, Agile, Issues, CI, линтер, покрытие, регрессионные тесты, рефакторинг и выпуск версии.
+
+## Отчёты по занятиям
+
+| № | Тема | Отчёт | Код |
+|---|---|---|---|
+| 1 | Обзор инструментальных средств, компилятор и интерпретатор | [zanyatie-01](otchety/zanyatie-01.md) | [`lab01/`](lab01) |
+| 2 | Фазы трансляции программы на C | [zanyatie-02](otchety/zanyatie-02.md) | [`lab02/`](lab02) |
+| 3 | Виды ошибок, отладка (pdb, gdb), исключения | [zanyatie-03](otchety/zanyatie-03.md) | [`lab03/`](lab03), [`calculator.py`](calculator.py) |
+| 4 | Основы Git | [zanyatie-04](otchety/zanyatie-04.md) | история коммитов |
+| 5 | Слияние веток, конфликт, GitHub | [zanyatie-05](otchety/zanyatie-05.md) | история коммитов |
+| 6 | Жизненный цикл ПО, Waterfall и Agile, Scrum | [zanyatie-06](otchety/zanyatie-06.md) | `feature/sqrt`, `feature/modulo` |
+| 7 | GitHub Issues, Projects, Kanban | [zanyatie-07](otchety/zanyatie-07.md) | `feature/history` |
+| 8 | Тесты, GitHub Actions, CI | [zanyatie-08](otchety/zanyatie-08.md) | [`test_calculator.py`](test_calculator.py), [workflow](.github/workflows/python-ci.yml) |
+| 9 | flake8, coverage, защита ветки main | [zanyatie-09](otchety/zanyatie-09.md) | [`.flake8`](.flake8), [`requirements-dev.txt`](requirements-dev.txt) |
+| 10 | Регрессионные тесты и Code Review | [zanyatie-10](otchety/zanyatie-10.md) | [`division_case.py`](division_case.py), [`test_division_contract.py`](test_division_contract.py) |
+| 11 | Рефакторинг и выпуск версии | [zanyatie-11](otchety/zanyatie-11.md) | [`CHANGELOG.md`](CHANGELOG.md), тег `v0.1.0` |
+
+Тексты всех Issues и Pull Request — в [otchety/issues-i-pr.md](otchety/issues-i-pr.md).
+Исходные логи команд (вывод тестов, flake8, coverage, gdb, конфликт слияния) — в
+[`otchety/logi/`](otchety/logi).
+
+## Калькулятор
+
+```
+python calculator.py
+```
+
+Операции: `+`, `-`, `*`, `/`, `%`, `**`, `sqrt`. Команды вместо первого числа:
+`h` — история последних 5 вычислений, `q` — выход.
+
+```
+Калькулятор. Для выхода введите q, для истории - h.
+Первое число: 10
+Операция (+, -, *, /, %, **, sqrt): /
+Второе число: 0
+Ошибка: деление на ноль недопустимо
+```
+
+## Проверки
+
+```
+python -m pip install -r requirements-dev.txt
+python -m flake8 .
+python -m coverage run -m unittest discover -v
+python -m coverage report -m --fail-under=80
+```
+
+Текущее состояние: 30 тестов проходят, flake8 без замечаний, покрытие 98 %.
+
+## Что нужно сделать вручную на GitHub
+
+Эти шаги выполняются только в веб-интерфейсе или с правами владельца:
+
+1. Создать ветку `main` из этой работы и сделать её веткой по умолчанию.
+2. Создать Issues #1–#12 по текстам из `otchety/issues-i-pr.md` и Project «Calculator Sprint 1».
+3. Включить защиту `main` (Settings → Branches): обязательный PR и проверка `test`.
+4. Отправить тег `v0.1.0` и опубликовать Release с текстом из `CHANGELOG.md`.
+5. Сделать скриншоты для отчётов (история коммитов, Actions, защита ветки, заблокированный Merge).

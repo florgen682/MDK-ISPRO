@@ -1,0 +1,11 @@
+diff --git a/division_case.py b/division_case.py
+index da72bf3..b93ae31 100644
+--- a/division_case.py
++++ b/division_case.py
+@@ -7,5 +7,5 @@
+ 
+ def divide(a, b):
+     if b == 0:
+-        return 0
++        raise ZeroDivisionError("division by zero")
+     return a / b

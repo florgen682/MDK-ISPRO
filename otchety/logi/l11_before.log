@@ -1,0 +1,21 @@
+$ git status
+On branch main
+nothing to commit, working tree clean
+$ python -m unittest discover -v
+Ran 27 tests in 0.005s
+
+OK
+$ python -m flake8 .
+exit=0
+$ python -m coverage run -m unittest discover -v
+OK
+$ python -m coverage report -m --fail-under=80
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+calculator.py                  75      1    99%   104
+division_case.py                4      0   100%
+test_calculator.py             73      1    99%   116
+test_division_contract.py      22      1    95%   39
+---------------------------------------------------------
+TOTAL                         174      3    98%
+exit=0

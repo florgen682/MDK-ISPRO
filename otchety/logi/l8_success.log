@@ -1,0 +1,10 @@
+test_add (test_calculator.CalculatorTests.test_add) ... ok
+test_divide (test_calculator.CalculatorTests.test_divide) ... ok
+test_multiply (test_calculator.CalculatorTests.test_multiply) ... ok
+test_power (test_calculator.CalculatorTests.test_power) ... ok
+test_subtract (test_calculator.CalculatorTests.test_subtract) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

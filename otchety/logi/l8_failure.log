@@ -1,0 +1,19 @@
+test_add (test_calculator.CalculatorTests.test_add) ... ok
+test_divide (test_calculator.CalculatorTests.test_divide) ... ok
+test_multiply (test_calculator.CalculatorTests.test_multiply) ... ok
+test_power (test_calculator.CalculatorTests.test_power) ... FAIL
+test_subtract (test_calculator.CalculatorTests.test_subtract) ... ok
+
+======================================================================
+FAIL: test_power (test_calculator.CalculatorTests.test_power)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/MDK/test_calculator.py", line 17, in test_power
+    self.assertEqual(power(2, 3), 9)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 8 != 9
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=1)

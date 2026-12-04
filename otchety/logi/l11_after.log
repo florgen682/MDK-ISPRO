@@ -1,0 +1,16 @@
+$ python -m flake8 .
+exit=0
+$ python -m coverage run -m unittest discover -v
+Ran 30 tests in 0.007s
+
+OK
+$ python -m coverage report -m --fail-under=80
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+calculator.py                  77      1    99%   113
+division_case.py                4      0   100%
+test_calculator.py             88      1    99%   134
+test_division_contract.py      22      1    95%   39
+---------------------------------------------------------
+TOTAL                         191      3    98%
+exit=0
