@@ -26,6 +26,8 @@ def calculate(a, op, b):
         return multiply(a, b)
     elif op == "/":
         return divide(a, b)
+    else:
+        raise ValueError("неизвестная операция " + repr(op))
 
 
 def main():
@@ -46,6 +48,9 @@ def main():
             result = calculate(a, op, b)
         except ZeroDivisionError:
             print("Ошибка: деление на ноль недопустимо")
+            continue
+        except ValueError as error:
+            print("Ошибка:", error)
             continue
         print("Результат:", result)
 
