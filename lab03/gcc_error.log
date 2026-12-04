@@ -1,0 +1,7 @@
+calc_error.c: In function 'main':
+calc_error.c:8:21: error: expected ';' before 'printf'
+    8 |     scanf("%lf", &a)
+      |                     ^
+      |                     ;
+    9 |     printf("Vvedite vtoroe chislo: ");
+      |     ~~~~~~           

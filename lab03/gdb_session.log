@@ -1,0 +1,19 @@
+Breakpoint 1 at 0x1195: file calc.c, line 4.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at calc.c:4
+4	int main() {
+7	    printf("Vvedite pervoe chislo: ");
+8	    scanf("%lf", &a);
+9	    printf("Vvedite vtoroe chislo: ");
+10	    scanf("%lf", &b);
+$1 = 7
+12	    printf("Summa: %g\n", a + b);
+13	    printf("Raznost: %g\n", a - b);
+$2 = 3
+$3 = 10
+Vvedite pervoe chislo: Vvedite vtoroe chislo: Summa: 10
+Raznost: 4
+Proizvedenie: 21
+[Inferior 1 (process 662) exited normally]

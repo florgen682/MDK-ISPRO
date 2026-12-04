@@ -1,0 +1,9 @@
+Введите первое число: Введите второе число: > /home/user/MDK/lab03/calc_debug.py(5)<module>()
+-> breakpoint()
+(Pdb) 7.0
+(Pdb) 3.0
+(Pdb) > /home/user/MDK/lab03/calc_debug.py(6)<module>()
+-> print("Сумма:", a + b)
+(Pdb) Сумма: 10.0
+Разность: 4.0
+Произведение: 21.0
