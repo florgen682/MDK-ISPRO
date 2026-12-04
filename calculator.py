@@ -36,7 +36,11 @@ def main():
             break
         op = input("Операция (+, -, *, /): ")
         second = input("Второе число: ")
-        result = calculate(float(first), op, float(second))
+        try:
+            result = calculate(float(first), op, float(second))
+        except ZeroDivisionError:
+            print("Ошибка: деление на ноль недопустимо")
+            continue
         print("Результат:", result)
 
 
