@@ -48,10 +48,10 @@ $ git log --oneline --graph -4
 |/
 ```
 
-**Публикация на GitHub.** Репозиторий: <https://github.com/florgen682/MDK>.
+**Публикация на GitHub.** Репозиторий: <https://github.com/florgen682/MDK-ISPRO>.
 
 ```
-$ git remote add origin https://github.com/florgen682/MDK.git
+$ git remote add origin https://github.com/florgen682/MDK-ISPRO.git
 $ git push -u origin <ветка>
 ```
 
@@ -65,7 +65,7 @@ $ git push -u origin <ветка>
 
 | Шаг | Команды | Кто |
 |---|---|---|
-| Клонирование | `git clone https://github.com/florgen682/MDK.git` | 2-й студент |
+| Клонирование | `git clone https://github.com/florgen682/MDK-ISPRO.git` | 2-й студент |
 | Ветка | `git checkout -b add-power` | 2-й студент |
 | Изменение | функция `power()` и ветка `elif op == "**"` в `calculator.py` | 2-й студент |
 | Коммит | `git commit -am "Добавлена операция возведения в степень"` | 2-й студент |

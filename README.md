@@ -1,4 +1,4 @@
-![Python CI](https://github.com/florgen682/MDK/actions/workflows/python-ci.yml/badge.svg)
+![Python CI](https://github.com/florgen682/MDK-ISPRO/actions/workflows/python-ci.yml/badge.svg)
 
 # ИСПРО МДК 02.02 — Инструментальные средства разработки ПО
 

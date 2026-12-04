@@ -65,7 +65,7 @@ TOTAL                  130     14    89%
 Check coverage (`--fail-under=70`)*.
 
 **Этап 7. Бейдж** в начале README:
-`![Python CI](https://github.com/florgen682/MDK/actions/workflows/python-ci.yml/badge.svg)`.
+`![Python CI](https://github.com/florgen682/MDK-ISPRO/actions/workflows/python-ci.yml/badge.svg)`.
 
 **Этапы 8–9.** `git commit -m "Add flake8, coverage and README badge"`, PR
 `feature/quality` → `main` с `Closes #8`, Merge (коммит `ad0752b`).
@@ -81,7 +81,7 @@ Check coverage (`--fail-under=70`)*.
 5. *Create / Save changes*. Сделать скриншот для отчёта.
 
 > На бесплатном тарифе защита веток работает только для **публичных** репозиториев. Если
-> `florgen682/MDK` приватный, на время работы его нужно сделать публичным:
+> `florgen682/MDK-ISPRO` приватный, на время работы его нужно сделать публичным:
 > Settings → General → Danger Zone → Change visibility.
 
 **Этап 11. Проверка защиты.** Ветка `fix/break-style`: в `calculator.py` добавлен
