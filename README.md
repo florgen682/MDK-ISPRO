@@ -22,6 +22,8 @@ Git, Agile, Issues, CI, линтер, покрытие, регрессионны
 | 10 | Регрессионные тесты и Code Review | [zanyatie-10](otchety/zanyatie-10.md) | [`division_case.py`](division_case.py), [`test_division_contract.py`](test_division_contract.py) |
 | 11 | Рефакторинг и выпуск версии | [zanyatie-11](otchety/zanyatie-11.md) | [`CHANGELOG.md`](CHANGELOG.md), тег `v0.1.0` |
 
+Все отчёты одним файлом Word: [otchety/ИСПРО_МДК_02.02_отчёт.docx](otchety/ИСПРО_МДК_02.02_отчёт.docx).
+
 Тексты всех Issues и Pull Request — в [otchety/issues-i-pr.md](otchety/issues-i-pr.md).
 Исходные логи команд (вывод тестов, flake8, coverage, gdb, конфликт слияния) — в
 [`otchety/logi/`](otchety/logi).
