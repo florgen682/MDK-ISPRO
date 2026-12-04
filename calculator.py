@@ -1,0 +1,44 @@
+"""Учебный калькулятор (МДК 02.02)."""
+
+
+def add(a, b):
+    return a + b
+
+
+def subtract(a, b):
+    return a - b
+
+
+def multiply(a, b):
+    return a * b
+
+
+def divide(a, b):
+    return a / b
+
+
+def calculate(a, op, b):
+    if op == "+":
+        return add(a, b)
+    elif op == "-":
+        return subtract(a, b)
+    elif op == "*":
+        return multiply(a, b)
+    elif op == "/":
+        return divide(a, b)
+
+
+def main():
+    print("Калькулятор. Для выхода введите q вместо первого числа.")
+    while True:
+        first = input("Первое число: ")
+        if first == "q":
+            break
+        op = input("Операция (+, -, *, /): ")
+        second = input("Второе число: ")
+        result = calculate(float(first), op, float(second))
+        print("Результат:", result)
+
+
+if __name__ == "__main__":
+    main()
