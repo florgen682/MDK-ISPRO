@@ -1,7 +1,9 @@
 import unittest
+from unittest.mock import patch
 
 from calculator import (
-    add, calculate, divide, modulo, multiply, power, square_root, subtract,
+    HISTORY_SIZE, add, add_to_history, calculate, divide, main, modulo,
+    multiply, power, square_root, subtract,
 )
 
 
@@ -38,6 +40,52 @@ class CalculatorTests(unittest.TestCase):
     def test_unknown_operation_raises(self):
         with self.assertRaises(ValueError):
             calculate(1, "?", 2)
+
+
+class CalculateDispatchTests(unittest.TestCase):
+    """calculate() должна вызывать нужную операцию по её символу."""
+
+    def test_each_operation(self):
+        cases = [
+            ("+", 6, 3, 9),
+            ("-", 6, 3, 3),
+            ("*", 6, 3, 18),
+            ("/", 6, 3, 2),
+            ("%", 7, 3, 1),
+            ("**", 2, 5, 32),
+        ]
+        for op, a, b, expected in cases:
+            with self.subTest(op=op):
+                self.assertEqual(calculate(a, op, b), expected)
+
+    def test_sqrt_ignores_second_argument(self):
+        self.assertEqual(calculate(9, "sqrt"), 3)
+
+
+class HistoryTests(unittest.TestCase):
+    def test_keeps_only_last_records(self):
+        history = []
+        for i in range(HISTORY_SIZE + 2):
+            add_to_history(history, str(i))
+        self.assertEqual(len(history), HISTORY_SIZE)
+        self.assertEqual(history[0], "2")
+        self.assertEqual(history[-1], str(HISTORY_SIZE + 1))
+
+
+def run_session(*answers):
+    """Запускает main() с заданными ответами пользователя, возвращает вывод."""
+    printed = []
+    with patch("builtins.input", side_effect=answers), \
+            patch("builtins.print", side_effect=lambda *a: printed.append(" ".join(map(str, a)))):
+        main()
+    return printed
+
+
+class MainSessionTests(unittest.TestCase):
+    def test_simple_calculation_and_history(self):
+        output = run_session("2", "+", "3", "h", "q")
+        self.assertIn("Результат: 5.0", output)
+        self.assertIn("2.0 + 3.0 = 5.0", output)
 
 
 if __name__ == "__main__":
