@@ -41,7 +41,7 @@ def divide(a, b):
 | `test_zero_by_zero_raises` | `divide(0, 0)` | `ZeroDivisionError` |
 
 **Вывод до исправления** — ожидаемое падение ([полный лог](logi/l10_before.log)), коммит
-`90bc803`:
+`43e9736`:
 
 ```
 test_fractional_result ... ok
@@ -68,7 +68,7 @@ FAILED (failures=2)
 
 ## Шаг 3. Минимальное исправление
 
-Коммит `bb8d7f3` ([diff](logi/l10_fix.diff)):
+Коммит `65ea486` ([diff](logi/l10_fix.diff)):
 
 ```diff
  def divide(a, b):
@@ -118,8 +118,8 @@ $ git push -u origin fix/division-contract
 ```
 
 Текст PR (контракт, причина, доказательства до и после, покрытие, `Closes #10`) — в
-[`issues-i-pr.md`](issues-i-pr.md). Тесты и исправление оформлены двумя коммитами (`90bc803`
-и `bb8d7f3`), чтобы падение «до» было видно в истории. Слияние — `a62c1de`.
+[`issues-i-pr.md`](issues-i-pr.md). Тесты и исправление оформлены двумя коммитами (`43e9736`
+и `65ea486`), чтобы падение «до» было видно в истории. Слияние — `ec51677`.
 
 ## Code Review — **Самопроверка**
 
@@ -183,7 +183,7 @@ $ git push -u origin fix/division-contract
 
 ## Дополнительная работа
 
-Ветка `test/edge-cases` (коммит `e7ea8ed`, `Closes #11`) ([лог](logi/l10_extra.log)):
+Ветка `test/edge-cases` (коммит `c0076e2`, `Closes #11`) ([лог](logi/l10_extra.log)):
 
 - `test_negative_zero_divisor_raises`: `divide(5, -0.0)` → `ZeroDivisionError`;
 - `test_modulo_by_zero_raises`: `calculator.modulo(5, 0)` → `ZeroDivisionError`.

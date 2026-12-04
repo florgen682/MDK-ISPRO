@@ -60,9 +60,9 @@ nothing to commit, working tree clean
 Результат в истории Git:
 
 ```
-*   26092c2 Merge feature/history: история вычислений   (Closes #3)
+*   98aa588 Merge feature/history: история вычислений   (Closes #3)
 |\
-| * 6751e27 Add history of last calculations
+| * b964be9 Add history of last calculations
 |/
 ```
 

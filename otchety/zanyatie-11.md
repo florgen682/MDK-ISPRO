@@ -39,7 +39,7 @@ $ git switch -c refactor/calculator-structure
 
 ## Шаг 3. Зафиксировать поведение, затем изменить код
 
-**До рефакторинга** добавлены 3 проверки наблюдаемого поведения (коммит `415b538`). Они прошли
+**До рефакторинга** добавлены 3 проверки наблюдаемого поведения (коммит `542cbdb`). Они прошли
 на старом коде:
 
 | Тест | Что фиксирует |
@@ -52,7 +52,7 @@ $ git switch -c refactor/calculator-structure
 `test_empty_history`, `test_division_by_zero_message`, `test_text_instead_of_number`,
 `test_unknown_operation_message`, `test_sqrt_does_not_ask_second_number`.
 
-**Рефакторинг** (коммит `1c93894`, [полный diff](logi/l11_refactor.diff)): создана функция
+**Рефакторинг** (коммит `b82da1f`, [полный diff](logi/l11_refactor.diff)): создана функция
 `process(first, op, second)`, которая возвращает пару *(сообщение, запись истории)* и не
 обращается к консоли. `main()` теперь только читает ввод, печатает сообщение и добавляет запись
 в историю:
@@ -123,7 +123,7 @@ $ git push -u origin refactor/calculator-structure
 ```
 
 PR `refactor/calculator-structure` → `main`, `Closes #12` (текст в `issues-i-pr.md`).
-Слияние — коммит `e12f978`.
+Слияние — коммит `3340cc7`.
 
 **Самопроверка** (напарника нет; это не независимое одобрение):
 

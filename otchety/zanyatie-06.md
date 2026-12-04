@@ -37,13 +37,13 @@ $ git checkout main && git merge --no-ff feature/modulo
 ```
 
 ```
-*   c24498c Merge feature/modulo: остаток от деления (Sprint 1)
+*   f261de7 Merge feature/modulo: остаток от деления (Sprint 1)
 |\
-| * 51b4689 Add modulo operation
+| * c76df55 Add modulo operation
 |/
-*   366cfee Merge feature/sqrt: квадратный корень (Sprint 1)
+*   e6576c0 Merge feature/sqrt: квадратный корень (Sprint 1)
 |\
-| * baa8eef Add square root operation
+| * 413e624 Add square root operation
 |/
 ```
 

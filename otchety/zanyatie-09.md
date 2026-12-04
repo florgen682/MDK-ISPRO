@@ -68,7 +68,7 @@ Check coverage (`--fail-under=70`)*.
 `![Python CI](https://github.com/florgen682/MDK/actions/workflows/python-ci.yml/badge.svg)`.
 
 **Этапы 8–9.** `git commit -m "Add flake8, coverage and README badge"`, PR
-`feature/quality` → `main` с `Closes #8`, Merge (коммит `4bf439c`).
+`feature/quality` → `main` с `Closes #8`, Merge (коммит `ad0752b`).
 
 **Этап 10. Защита ветки `main`** (делается в веб-интерфейсе, нужны права владельца):
 
@@ -103,7 +103,7 @@ exit=1
 
 ## Домашнее задание: порог 80 %
 
-Ветка `feature/coverage-80` (коммит `94e985d`): в workflow `--fail-under=80`, добавлены 5 тестов
+Ветка `feature/coverage-80` (коммит `49ee58c`): в workflow `--fail-under=80`, добавлены 5 тестов
 сессии `main()`. 3 из них проверяют ошибочные сценарии: деление на ноль, текст вместо
 числа, неизвестная операция ([лог](logi/l9_hw.log)).
 
