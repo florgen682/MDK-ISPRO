@@ -58,10 +58,10 @@ python -m coverage report -m --fail-under=80
 
 ## Что нужно сделать вручную на GitHub
 
-Эти шаги выполняются только в веб-интерфейсе или с правами владельца:
+Эти шаги выполняются только в веб-интерфейсе:
 
-1. Создать ветку `main` из этой работы и сделать её веткой по умолчанию.
-2. Создать Issues #1–#12 по текстам из `otchety/issues-i-pr.md` и Project «Calculator Sprint 1».
-3. Включить защиту `main` (Settings → Branches): обязательный PR и проверка `test`.
-4. Отправить тег `v0.1.0` и опубликовать Release с текстом из `CHANGELOG.md`.
-5. Сделать скриншоты для отчётов (история коммитов, Actions, защита ветки, заблокированный Merge).
+1. Создать Issues #1–#12 по текстам из `otchety/issues-i-pr.md` и Project «Calculator Sprint 1».
+2. Включить защиту `main` (Settings → Branches): обязательный PR и проверка `test`.
+3. Опубликовать релиз v0.1.0: Releases → Draft a new release → тег `v0.1.0` (Create new tag, ветка `main`) →
+   название «Calculator v0.1.0» → текст из `CHANGELOG.md` → Publish release.
+4. Сделать скриншоты для отчётов (история коммитов, Actions, защита ветки, заблокированный Merge).
