@@ -87,6 +87,26 @@ class MainSessionTests(unittest.TestCase):
         self.assertIn("Результат: 5.0", output)
         self.assertIn("2.0 + 3.0 = 5.0", output)
 
+    def test_empty_history(self):
+        self.assertIn("История пуста", run_session("h", "q"))
+
+    def test_division_by_zero_message(self):
+        output = run_session("5", "/", "0", "q")
+        self.assertIn("Ошибка: деление на ноль недопустимо", output)
+
+    def test_text_instead_of_number(self):
+        output = run_session("abc", "+", "1", "q")
+        self.assertIn("Ошибка: нужно ввести число", output)
+
+    def test_unknown_operation_message(self):
+        output = run_session("1", "?", "2", "q")
+        self.assertIn("Ошибка: неизвестная операция '?'", output)
+
+    def test_sqrt_does_not_ask_second_number(self):
+        output = run_session("16", "sqrt", "h", "q")
+        self.assertIn("Результат: 4.0", output)
+        self.assertIn("sqrt(16.0) = 4.0", output)
+
 
 if __name__ == "__main__":
     unittest.main()
