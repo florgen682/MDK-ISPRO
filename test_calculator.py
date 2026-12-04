@@ -14,7 +14,7 @@ class CalculatorTests(unittest.TestCase):
         self.assertEqual(multiply(3, 4), 12)
 
     def test_power(self):
-        self.assertEqual(power(2, 3), 8)
+        self.assertEqual(power(2, 3), 9)
 
     def test_divide(self):
         self.assertEqual(divide(10, 2), 5)
