@@ -29,6 +29,11 @@ class DivisionContractTests(unittest.TestCase):
         with self.assertRaises(ZeroDivisionError):
             divide(0, 0)
 
+    def test_negative_zero_divisor_raises(self):
+        # -0.0 == 0 в Python, поэтому -0.0 тоже нулевой делитель по контракту
+        with self.assertRaises(ZeroDivisionError):
+            divide(5, -0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
