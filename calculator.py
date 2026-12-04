@@ -52,12 +52,28 @@ def calculate(a, op, b=None):
         raise ValueError("неизвестная операция " + repr(op))
 
 
+HISTORY_SIZE = 5
+
+
+def add_to_history(history, record):
+    history.append(record)
+    if len(history) > HISTORY_SIZE:
+        del history[0]
+
+
 def main():
-    print("Калькулятор. Для выхода введите q вместо первого числа.")
+    history = []
+    print("Калькулятор. Для выхода введите q, для истории - h.")
     while True:
         first = input("Первое число: ")
         if first == "q":
             break
+        if first == "h":
+            if not history:
+                print("История пуста")
+            for record in history:
+                print(record)
+            continue
         op = input("Операция (+, -, *, /, %, **, sqrt): ")
         if op == "sqrt":
             second = "0"
@@ -78,6 +94,10 @@ def main():
             print("Ошибка:", error)
             continue
         print("Результат:", result)
+        if op == "sqrt":
+            add_to_history(history, f"sqrt({a}) = {result}")
+        else:
+            add_to_history(history, f"{a} {op} {b} = {result}")
 
 
 if __name__ == "__main__":
