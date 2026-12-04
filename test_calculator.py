@@ -33,6 +33,10 @@ class CalculatorTests(unittest.TestCase):
         with self.assertRaises(ZeroDivisionError):
             divide(5, 0)
 
+    def test_modulo_by_zero_raises(self):
+        with self.assertRaises(ZeroDivisionError):
+            modulo(5, 0)
+
     def test_square_root_of_negative_raises(self):
         with self.assertRaises(ValueError):
             square_root(-4)
