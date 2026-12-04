@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+.venv/
+venv/
+# артефакты сборки C
+*.o
+*.exe
+lab01/hello
+lab01/calc
+lab02/hello
+lab02/calc
+lab03/calc
+lab03/calc_debug
