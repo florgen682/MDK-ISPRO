@@ -1,5 +1,7 @@
 # Занятие 10. Регрессионные тесты и Code Review
 
+> В примерах сохранена учебная нумерация. [Сверка с GitHub](sprint.md). Команды работы с ветками описывают ход упражнения.
+
 Файлы: [`division_case.py`](../division_case.py),
 [`test_division_contract.py`](../test_division_contract.py). Issue #10 и текст PR — в
 [`issues-i-pr.md`](issues-i-pr.md).

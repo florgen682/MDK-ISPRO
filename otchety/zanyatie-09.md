@@ -1,5 +1,7 @@
 # Занятие 9. Линтер, покрытие тестами и защита ветки main
 
+> В примерах сохранена учебная нумерация. [Сверка с GitHub](sprint.md). Команды работы с ветками описывают ход упражнения.
+
 Файлы: [`.flake8`](../.flake8), [`requirements-dev.txt`](../requirements-dev.txt),
 [`.coveragerc`](../.coveragerc), [`.github/workflows/python-ci.yml`](../.github/workflows/python-ci.yml),
 [`README.md`](../README.md) с бейджем. Issue #8 — в [`issues-i-pr.md`](issues-i-pr.md).
@@ -70,36 +72,13 @@ Check coverage (`--fail-under=70`)*.
 **Этапы 8–9.** `git commit -m "Add flake8, coverage and README badge"`, PR
 `feature/quality` → `main` с `Closes #8`, Merge (коммит `ad0752b`).
 
-**Этап 10. Защита ветки `main`** (делается в веб-интерфейсе, нужны права владельца):
+**Этап 10.** В main включил защиту. Для слияния нужен Pull Request и успешная проверка test. Правило действует и для владельца.
 
-1. *Settings → Branches → Add branch protection rule* (или *Settings → Rules → Rulesets →
-   New branch ruleset*).
-2. *Branch name pattern*: `main`.
-3. ✅ *Require a pull request before merging*.
-4. ✅ *Require status checks to pass before merging* → в поиске выбрать проверку **`test`**.
-   Она появится только после первого запуска workflow.
-5. *Create / Save changes*. Сделать скриншот для отчёта.
+**Этап 11.** В [PR № 14](https://github.com/florgen682/MDK-ISPRO/pull/14) добавил в начало calculator.py строку `import os`. Код нигде не обращается к os. Из-за этого flake8 выдаёт F401. [Запуск Actions](https://github.com/florgen682/MDK-ISPRO/actions/runs/51343455313) остановился на проверке стиля. До тестов дело не дошло.
 
-> На бесплатном тарифе защита веток работает только для **публичных** репозиториев. Если
-> `florgen682/MDK-ISPRO` приватный, на время работы его нужно сделать публичным:
-> Settings → General → Danger Zone → Change visibility.
+В ответе GitHub поле mergeable_state стало blocked. Получается, даже если программу можно запустить, при такой ошибке объединить ветки нельзя. Тестовый PR закрыт без слияния.
 
-**Этап 11. Проверка защиты.** Ветка `fix/break-style`: в `calculator.py` добавлен
-неиспользуемый `import os` ([лог](logi/l9_break_style.log)):
-
-```
-$ python -m flake8 .
-./calculator.py:2:1: F401 'os' imported but unused
-exit=1
-```
-
-**Объяснение:** правило **F401** — модуль импортирован, но не используется. flake8 завершился
-с кодом 1, шаг *Lint with flake8* становится красным, следующие шаги пропускаются, workflow
-получает статус Failure. Обязательная проверка `test` не пройдена, поэтому кнопка Merge
-заблокирована. PR закрывается без слияния (*Close pull request*), ветка удалена
-(`git branch -D fix/break-style`).
-
-**Этап 12.** Issue #8 закрыта через `Closes #8`, карточка — в Done.
+[Скриншот сводки проверок GitHub](../subjects/02.02/protection.png) · [Задача по защите ветки](https://github.com/florgen682/MDK-ISPRO/issues/9)
 
 ## Домашнее задание: порог 80 %
 
