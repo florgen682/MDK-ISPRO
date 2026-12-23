@@ -6,8 +6,8 @@
 
 |Предмет|Материалы|Проверка|
 |---|---|---|
-|[Архитектура аппаратных средств](subjects/Architecture/README.md)|Лекции 2–5, [ИИ-ускоритель C](subjects/Architecture/AI/README.md), расчёты XLSX|[Время и ограничения](subjects/Architecture/check.png)|
-|[МДК 02.01 · ТРПО](subjects/02.01/README.md)|Занятия 2–8, требования, UML, модель будильника|[9 сценариев](subjects/02.01/check.png)|
+|[Архитектура аппаратных средств](subjects/Architecture/README.md)|Введение, лекции 2–5, [ИИ-ускоритель C](subjects/Architecture/AI/README.md), расчёты XLSX|[Время и ограничения](subjects/Architecture/check.png)|
+|[МДК 02.01 · ТРПО](subjects/02.01/README.md)|Основы UML, занятия 2–8, требования, UML, модель будильника|[9 сценариев](subjects/02.01/check.png)|
 |[МДК 02.02 · ИСРПО](subjects/02.02/README.md)|Занятия 1–11, калькулятор и отчёты ниже|[30 тестов](subjects/02.02/check.png)|
 
 Калькулятор и его тесты находятся в корне для запуска существующего workflow. Для проверки модели будильника выполните python subjects/02.01/alarm.py.
