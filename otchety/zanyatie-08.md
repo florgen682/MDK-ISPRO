@@ -1,5 +1,7 @@
 # Занятие 8. Тесты, GitHub Actions и основы CI
 
+> В примерах сохранена учебная нумерация. [Сверка с GitHub](sprint.md). Команды работы с ветками описывают ход упражнения.
+
 Файлы: [`test_calculator.py`](../test_calculator.py),
 [`.github/workflows/python-ci.yml`](../.github/workflows/python-ci.yml).
 Issue #7 «Добавить автоматическую проверку проекта» — в [`issues-i-pr.md`](issues-i-pr.md).
