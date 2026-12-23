@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+left to right direction
+actor Пользователь as U
+actor "Системный планировщик" as P
+rectangle "Мобильный будильник" {
+ usecase "Создать сигнал" as A
+ usecase "Проверить время" as B
+ usecase "Выбрать мелодию" as C
+ usecase "Отключить" as D
+ usecase "Остановить звук" as E
+ usecase "Отложить на 5 минут" as F
+ usecase "Обработать наступление срока" as G
+ usecase "Запросить регистрацию" as H
+}
+U --> A
+U --> C
+U --> D
+U --> E
+U --> F
+A ..> B : <<include>>
+C ..> A : <<extend>>\nпо выбору
+H -- P
+P --> G
+@enduml
